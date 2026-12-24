@@ -32,37 +32,23 @@
 
 ---
 
-## 没有 Mac 如何一键云端构建 IPA（GitHub Actions）
+## 快速安装到 iPhone（无需 Mac，无需手动解压）
 
-本项目已内置 `.github/workflows/build-ipa.yml`，利用 GitHub 免费的 `macos-26` 云端构建环境自动生成 `PhotoTidy-unsigned.ipa`：
+本项目已配置全自动云端发布（预编译通用版 XcodeGen，约 **3～4 分钟**即可完成云端构建并自动发布）：
 
-### 第 1 步：上传项目到你的 GitHub 仓库
-1. 登录 [GitHub](https://github.com)，新建一个仓库（公开或私有均可，例如 `PhotoTidy`；公开仓库可免费无限使用 macOS Actions）。
-2. 将本仓库代码推送到 `main` 分支（或直接在 GitHub 网页上传文件）。
+- **📱 手机一键安装引导页**：https://allezlike.github.io/PhotoTidy/
+- **🛍️ SideStore / AltStore 订阅源**：`https://allezlike.github.io/PhotoTidy/source.json`
+- **📦 最新版 IPA 直链**：https://github.com/allezlike/PhotoTidy/releases/latest/download/PhotoTidy-unsigned.ipa
 
-### 第 2 步：自动或手动触发构建
-1. 打开你的 GitHub 仓库，点击顶部标签栏的 **Actions**。
-2. 推送到 `main` 分支后会自动运行 **Build Unsigned iOS IPA**（也可以在左侧点进该工作流，点击右侧 **Run workflow** 手动触发）。
-3. 等待约 3～5 分钟，构建通过后点进该次运行记录，在页面底部的 **Artifacts** 区域点击下载 **`PhotoTidy-unsigned-ipa`**，解压即可得到 `PhotoTidy-unsigned.ipa`。
+### 方式一：SideStore / AltStore 一键订阅安装（最省心，支持手机端自动检测更新）
+1. 用 iPhone Safari 打开 https://allezlike.github.io/PhotoTidy/，点击 **「在 SideStore 中一键添加源并安装」** 或 **「在 AltStore 中一键添加源并安装」**（或手动复制 `https://allezlike.github.io/PhotoTidy/source.json` 粘贴到 Sources → `+`）。
+2. 之后只需在 SideStore / AltStore 里点安装与续签；每次仓库更新代码后，打开商店即可一键升级。
 
-> 提示：如果你推送了版本标签（例如 `git tag v1.0.0 && git push origin v1.0.0`），工作流还会自动在仓库的 **Releases** 页面直接发布 `PhotoTidy-unsigned.ipa`。
-
----
-
-## 如何自签安装到 iPhone（无需 Mac）
-
-下载到 `PhotoTidy-unsigned.ipa` 后，可任选以下常见工具用你自己的免费 Apple ID 自签安装（本项目不含付费证书专属 Entitlements，完全兼容免费 Apple ID）：
-
-### 方式一：Sideloadly（Windows 电脑最省心，推荐）
-1. 在 Windows 电脑下载安装 [Sideloadly](https://sideloadly.io/) 与官方版 iTunes / iCloud（非微软商店版）。
-2. 用数据线将 iPhone 连接电脑，在手机上点「信任此电脑」。
-3. 打开 Sideloadly，把 `PhotoTidy-unsigned.ipa` 拖进 IPA 图标区域，输入你的 Apple ID，点击 **Start** 即可自动签名并安装到 iPhone。
-4. 后续可勾选 **Wi-Fi Refresh**，同一 Wi-Fi 下自动续签。
-
-### 方式二：SideStore / AltStore（支持脱机 Wi-Fi 续签）
-1. 按 [SideStore](https://sidestore.io/) 或 [AltStore](https://altstore.io/) 官网指引完成首次环境配置。
-2. 将 `PhotoTidy-unsigned.ipa` 发送到 iPhone「文件」App 中，在 SideStore / AltStore 内点击左上角 `+` 导入即可签名安装。
-3. SideStore 安装完成后可直接在手机本地完成 7 天自动/一键续签，不再依赖电脑。
+### 方式二：Sideloadly（Windows 电脑数据线安装）
+1. 直接点击下载最新安装包：[PhotoTidy-unsigned.ipa](https://github.com/allezlike/PhotoTidy/releases/latest/download/PhotoTidy-unsigned.ipa)（无需解压）。
+2. 在 Windows 电脑下载安装 [Sideloadly](https://sideloadly.io/) 与官方版 iTunes / iCloud（非微软商店版）。
+3. 用数据线将 iPhone 连接电脑，在手机上点「信任此电脑」。
+4. 打开 Sideloadly，把 `PhotoTidy-unsigned.ipa` 拖进 IPA 图标区域，输入你的 Apple ID，点击 **Start** 即可自动签名并安装到 iPhone；后续可勾选 **Wi-Fi Refresh** 实现同 Wi-Fi 自动续签。
 
 ### 方式三：爱思助手（Windows）
 1. 打开爱思助手，连接 iPhone，进入 **工具箱 → IPA 签名**。
