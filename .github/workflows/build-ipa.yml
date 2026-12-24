@@ -14,6 +14,15 @@ on:
         required: false
         default: true
         type: boolean
+      runner:
+        description: "macOS 构建环境"
+        required: false
+        default: "macos-26"
+        type: choice
+        options:
+          - macos-26
+          - macos-15
+          - macos-26-intel
 
 permissions:
   contents: write
@@ -21,7 +30,7 @@ permissions:
 jobs:
   build-ipa:
     name: Build PhotoTidy Unsigned IPA
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-26' }}
 
     steps:
       - name: Checkout repository

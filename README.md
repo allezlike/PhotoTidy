@@ -34,7 +34,7 @@
 
 ## 没有 Mac 如何一键云端构建 IPA（GitHub Actions）
 
-本项目已内置 `.github/workflows/build-ipa.yml`，利用 GitHub 免费的 `macos-15` 云端构建环境自动生成 `PhotoTidy-unsigned.ipa`：
+本项目已内置 `.github/workflows/build-ipa.yml`，利用 GitHub 免费的 `macos-26` 云端构建环境自动生成 `PhotoTidy-unsigned.ipa`：
 
 ### 第 1 步：上传项目到你的 GitHub 仓库
 1. 登录 [GitHub](https://github.com)，新建一个仓库（公开或私有均可，例如 `PhotoTidy`；公开仓库可免费无限使用 macOS Actions）。
