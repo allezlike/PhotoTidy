@@ -85,7 +85,8 @@ jobs:
           fi
 
       - name: Generate Xcode project
-        run: "${{ steps.xcodegen.outputs.bin }}" generate
+        run: |
+          "${{ steps.xcodegen.outputs.bin }}" generate
 
       - name: Run unit tests on iOS Simulator
         if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.run_tests) }}
